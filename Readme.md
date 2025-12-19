@@ -24,7 +24,9 @@ equipment. Examples: Thermal cut-offs and door locks for laundry equipment. IEC 
 - Create a folder with the name `ClassB` in the project → `src` directory
 - Add all `IEC Selftest` library folders into the ClassB folder
 
-<img style="display:block; margin-left:auto; margin-right:auto;" src="./assets/images/classb_folders.PNG" alt="ClassB Folder Structure" width="300"/>
+<p align="center">
+<img src="./assets/images/classb_folders.PNG" alt="ClassB Folder Structure" width="300"/>
+</p>
 
 
 
