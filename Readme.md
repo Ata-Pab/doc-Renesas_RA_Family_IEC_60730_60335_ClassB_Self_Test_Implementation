@@ -41,7 +41,7 @@ equipment. Examples: Thermal cut-offs and door locks for laundry equipment. IEC 
 - IWDT must be configured for ClassB operation. Set the IWDT timeout period according to the ClassB test execution time.
 - Open `configuration.xml` in order to change board-specific low-level implementations:
 
-`configuration.xml` → `BSP` → **Properties** → `RA2E1 Family` → `OFS0 register setting` → **Independent WDT**.
+**configuration.xml** → **BSP** → **Properties** → **RA2E1 Family** → **OFS0 register setting** → **Independent WDT**.
 
 
 - Add the **IWDT** (Independent Watchdog Timer) to `OFS0` registers with Autostart mode, **2048** cycles timeout period, **0%/100%** window positions, and `NMI request`.
