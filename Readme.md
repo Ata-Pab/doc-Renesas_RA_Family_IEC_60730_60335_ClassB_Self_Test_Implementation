@@ -25,7 +25,7 @@ equipment. Examples: Thermal cut-offs and door locks for laundry equipment. IEC 
 - Add all `IEC Selftest` library folders into the ClassB folder
 
 <p align="center">
-<img src="./assets/images/classb_folders.PNG" alt="ClassB Folder Structure" width="300"/>
+<img src="./assets/images/Project_Tree.PNG" alt="ClassB Folder Structure" width="300"/>
 </p>
 
 - ClassB → `generic` folder is for **Periodic** test callers and self-test available control
