@@ -161,7 +161,7 @@ There is no `64KB` sample for `CRCcalcCmdxxx.txt` file in the reference. It shou
 #### CRCcalcCmd64KB.txt:
 
 <p align="center">
-<img src="./assets/images/CRCcalcCmd64KB.png" alt="ClassB Folder Structure" width="500"/>
+<img src="./assets/images/CRC_calculation_64kb.png" alt="ClassB Folder Structure" width="500"/>
 </p>
 
 #### CRCcalcCmd256KB.txt:
