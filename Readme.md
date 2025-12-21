@@ -234,10 +234,180 @@ Optimum `Drift connection interval`: **70**
 
 #### ADC Checksum Mechanism to QE Touch Diagnosis
 
-- Open **Project** → **configuration.xml** → **Stacks** → **New Stack** → **Driver** → **Analog** → ADC Driver on
-r_adc
+- Open **Project** → **configuration.xml** → **Stacks** → **New Stack** → **Driver** → **Analog** → ADC Driver on `r_adc`
 - Set the name of the stack as `g_adc_ctsu` and set the used channels.
 
+#### ADC Driver Configurations:
+
+<p align="center">
+<img src="./assets/images/ADC_Driver_Configurations.png" alt="ClassB Folder Structure" width="650"/>
+</p>
+
+
+#### Channel Scan Mask:
+
+<p align="center">
+<img src="./assets/images/ADC_Channel_Scan_Mask.png" alt="ClassB Folder Structure" width="650"/>
+</p>
+
+
+- "**Generate code**" and then get "**Output Parameter Files**" again for combining all configurations together.
+
+
+### IEC 60730/60335 Self-Test Library for Example project
+
+```txt
+ClassB/
+├─ generic/
+│  ├─ Classb_generic.c
+│  └─ Classb_generic.h
+├─ SelfTest/
+│  ├─ Tests/
+│  │  ├─ ADC_test/
+│  │  │  ├─ test_adc.c            # (Not used in example project)
+│  │  │  └─ test_adc.h
+│  │  ├─ CLOCK_test/
+│  │  │  ├─ clock_monitor.c
+│  │  │  └─ clock_monitor.h
+│  │  ├─ Common/
+│  │  │  └─ misratypes.h
+│  │  ├─ CPU_test/
+│  │  │  ├─ TestFPU/  # (Not used in example project)               
+│  │  │  │  ├─ fpu_control.asm    
+│  │  │  │  ├─ fpu_exten.asm      
+│  │  │  │  ├─ fpu_test.h         
+│  │  │  │  ├─ fpu_test_coupling.c
+│  │  │  │  ├─ TestFPUCouplingEnd.asm
+│  │  │  │  ├─ TestFPUCouplingS0_S3_A.asm
+│  │  │  │  ├─ TestFPUCouplingS0_S3_B.asm
+│  │  │  │  ├─ TestFPUCouplingS12_S15_A.asm
+│  │  │  │  ├─ TestFPUCouplingS12_S15_B.asm
+│  │  │  │  ├─ TestFPUCouplingS16_S19_A.asm
+│  │  │  │  ├─ TestFPUCouplingS16_S19_B.asm
+│  │  │  │  ├─ TestFPUCouplingS20_S23_A.asm
+│  │  │  │  ├─ TestFPUCouplingS20_S23_B.asm
+│  │  │  │  ├─ TestFPUCouplingS24_S27_A.asm
+│  │  │  │  ├─ TestFPUCouplingS24_S27_B.asm
+│  │  │  │  ├─ TestFPUCouplingS28_S31_A.asm
+│  │  │  │  ├─ TestFPUCouplingS28_S31_B.asm
+│  │  │  │  ├─ TestFPUCouplingS4_S7_A.asm
+│  │  │  │  ├─ TestFPUCouplingS4_S7_B.asm
+│  │  │  │  ├─ TestFPUCouplingS8_S11_A.asm
+│  │  │  │  ├─ TestFPUCouplingS8_S11_B.asm
+│  │  │  │  ├─ TestFPUCouplingStart_A.asm
+│  │  │  │  └─ TestFPUCouplingStart_B.asm
+│  │  │  ├─ cpu_test.c
+│  │  │  ├─ cpu_test.h
+│  │  │  ├─ CPU_Test_Control.asm
+│  │  │  ├─ cpu_test_coupling.c
+│  │  │  ├─ CPU_Test_General_High.asm
+│  │  │  ├─ CPU_Test_General_Low.asm
+│  │  │  ├─ TestGPRsCouplingEnd.asm
+│  │  │  ├─ TestGPRsCouplingR0_A.asm
+│  │  │  ├─ TestGPRsCouplingR0_B.asm
+│  │  │  ├─ TestGPRsCouplingR10_R12_A.asm
+│  │  │  ├─ TestGPRsCouplingR10_R12_B.asm
+│  │  │  ├─ TestGPRsCouplingR1_R3_A.asm
+│  │  │  ├─ TestGPRsCouplingR1_R3_B.asm
+│  │  │  ├─ TestGPRsCouplingR4_R6_A.asm
+│  │  │  ├─ TestGPRsCouplingR4_R6_B.asm
+│  │  │  ├─ TestGPRsCouplingR7_R9_A.asm
+│  │  │  ├─ TestGPRsCouplingR7_R9_B.asm
+│  │  │  ├─ TestGPRsCouplingStart_A.asm
+│  │  │  └─ TestGPRsCouplingStart_B.asm
+│  │  ├─ GPIO/
+│  │  │  ├─ gpio.c
+│  │  │  ├─ gpio.h
+│  │  │  └─ gpio_config.h
+│  │  ├─ IWDT_test/
+│  │  │  ├─ iwdt.c
+│  │  │  └─ iwdt.h
+│  │  ├─ POE_test/
+│  │  │  ├─ GPT.c
+│  │  │  ├─ GPT.h
+│  │  │  ├─ POE.c
+│  │  │  └─ POE.h
+│  │  ├─ RAM_test/
+│  │  │  ├─ ramtest_march_c.c
+│  │  │  ├─ ramtest_march_c.h
+│  │  │  ├─ ramtest_march_c_HW.c
+│  │  │  ├─ ramtest_march_HW.c
+│  │  │  ├─ ramtest_march_HW.h
+│  │  │  ├─ ramtest_march_x_wom.c
+│  │  │  ├─ ramtest_march_x_wom.h
+│  │  │  ├─ ramtest_march_x_wom_HW.c
+│  │  │  ├─ ramtest_stack.c
+│  │  │  ├─ ramtest_stack.h
+│  │  │  ├─ StartBothTestAssembly.asm
+│  │  │  ├─ StartMainTestAssembly.asm
+│  │  │  └─ StartProcTestAssembly.asm
+│  │  ├─ ROM_test/
+│  │  │  ├─ crc.c
+│  │  │  ├─ crc.h
+│  │  │  ├─ CRC_Verify.c
+│  │  │  └─ crc_verify.h
+│  │  ├─ Temperature/              # (Not used in example project)
+│  │  │  ├─ temperature.c          # (Not used in example project)
+│  │  │  └─ temperature.h          # (Not used in example project)
+│  │  └─ Voltage/
+│  │     ├─ voltage.c
+│  │     └─ voltage.h
+│  ├─ srec/
+│  │  ├─ CRCcalcCmd64KB.txt
+│  │  └─ srec_cat.exe
+│  ├─ Touch/
+│  │  ├─ ClassB_Key.c
+│  │  └─ ClassB_Key.h
+│  ├─ hwsetup.h
+│  ├─ RA_SelfTests.c
+│  ├─ RA_SelfTests.h
+│  ├─ Test_Usage_RAM.c
+│  ├─ Test_Usage_RAM.h
+│  └─ typedefine.h
+```
+
+#### Build Output
+
+- The project was built and `addcrc.srec` file was regenerated
+
+<p align="center">
+<img src="./assets/images/Build_Output.png" alt="ClassB Folder Structure" width="750"/>
+</p>
+
+### Debug Configurations for IEC 60730/60335 ClassB Self Tests
+
+- Open **Run** → **Debug Configurations** → Select your project under **GDB Hardware Debugging**
+
+
+<p align="center">
+<img src="./assets/images/Debugger_Connection_Settings.png" alt="ClassB Folder Structure" width="750"/>
+</p>
+
+- Go to the **Debugger** tab → Select **Startup** from the left menu
+
+<p align="center">
+<img src="./assets/images/Debugger_Startup_Settings.png" alt="ClassB Folder Structure" width="650"/>
+</p>
+
+- Program Binary file (`project_name.elf`) should be “**Symbols only**” type
+
+- **Srec** output file (`addcrc.srec`) should be “**Image only**” type “`…\Project\Debug\addcrc.srec`”
+
+
+### References
+
+- [IEC 60730/60335 Self-Test Library for RA MCU](https://www.renesas.com/us/en/document/apn/ra-family-iec-6073060335-self-test-library-ra-mcu-cm4cm23?language=en)
+
+- [RA Family IEC 60730/60335 Self Test Library for RA MCU (CM4_CM23) Rev.1.00- Sample Code](https://www.renesas.com/us/en/document/scd/ra-family-iec-6073060335-self-test-library-ra-mcu-cm4cm23)
+
+- [SRecord Web Site (SRecord v1.64)](http://srecord.sourceforge.net/)
+
+- [CRCChecksum Generation with “SRecord” Tools for GNU and Eclipse](https://gcc-renesas.com/wiki/index.php?title=CRC_Checksum_Generation_with_%E2%80%98SRecord%E2%80%99_Tools_for_GNU_and_Eclipse)
+
+<br>
 
 ---
+
+<br>
+
 <p align="center"><strong>Author:</strong> Atalay PABUŞÇU</p>
